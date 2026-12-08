@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndDrawer();
   renderPacks();
   initOrderBuilder();
-  initZoneChips();
+  initIngredientsDropdown();
   initOvenTimer();
   initRitualModal();
   initFaqAccordion();
@@ -109,16 +109,16 @@ function initHeaderAndDrawer() {
   const navToggle = document.getElementById('navToggle');
   const drawer = document.getElementById('mobileDrawer');
   const drawerClose = document.getElementById('drawerClose');
-  const mobileDock = document.getElementById('mobileCartDock');
+  const floatingChipa = document.getElementById('floatingChipaCta');
 
   const onScroll = () => {
     const y = window.scrollY;
     if (header) header.classList.toggle('is-scrolled', y > 18);
-    if (mobileDock) {
-      // Solo mostrar el dock flotante al bajar del hero para no tapar los pills iniciales
-      const showDock = y > 420;
-      mobileDock.classList.toggle('is-visible', showDock);
-      mobileDock.setAttribute('aria-hidden', String(!showDock));
+    if (floatingChipa) {
+      const showFloating = y > 320;
+      floatingChipa.classList.toggle('is-visible', showFloating);
+      floatingChipa.setAttribute('aria-hidden', String(!showFloating));
+      floatingChipa.tabIndex = showFloating ? 0 : -1;
     }
   };
 
@@ -219,9 +219,8 @@ function updateOrderSummaryUI() {
   const yieldTagEl = document.getElementById('orderYieldTag');
   const clearBtn = document.getElementById('clearOrderBtn');
   const headerCartCount = document.getElementById('headerCartCount');
-  const dockTotal = document.getElementById('dockTotal');
-  const dockCount = document.getElementById('dockCount');
-  const mobileDock = document.getElementById('mobileCartDock');
+  const floatingChipa = document.getElementById('floatingChipaCta');
+  const floatingChipaCount = document.getElementById('floatingChipaCount');
 
   let totalPrice = 0;
   let totalUnits = 0;
@@ -271,15 +270,12 @@ function updateOrderSummaryUI() {
     headerCartCount.textContent = totalPacks;
   }
 
-  if (dockTotal) dockTotal.textContent = totalPacks > 0 ? formatARS(totalPrice) : 'Chipá Magna';
-  if (dockCount) {
-    dockCount.textContent = totalPacks > 0
-      ? `${totalPacks} ${totalPacks === 1 ? 'pack' : 'packs'} · ~${totalUnits} chipás`
-      : 'Armá tu pedido artesanal en CABA';
+  if (floatingChipaCount) {
+    floatingChipaCount.hidden = totalPacks === 0;
+    floatingChipaCount.textContent = totalPacks;
   }
-  if (mobileDock && window.scrollY > 420) {
-    mobileDock.classList.add('is-visible');
-    mobileDock.setAttribute('aria-hidden', 'false');
+  if (floatingChipa) {
+    floatingChipa.setAttribute('href', totalPacks > 0 ? '#orderBuilder' : '#packs');
   }
 }
 
@@ -323,7 +319,6 @@ function initOrderBuilder() {
   if (barrioSelect) {
     barrioSelect.addEventListener('change', () => {
       orderState.barrio = barrioSelect.value;
-      syncZoneChipSelection(orderState.barrio);
     });
   }
 
@@ -389,37 +384,24 @@ function initOrderBuilder() {
 }
 
 /* ==========================================================================
-   3. Chips Interactivos de Barrios CABA
+   3. Desplegable de Ingredientes con Chipacito
    ========================================================================== */
-function syncZoneChipSelection(barrio) {
-  document.querySelectorAll('.zone-chip').forEach((chip) => {
-    chip.classList.toggle('is-selected', chip.dataset.zone === barrio);
+function initIngredientsDropdown() {
+  const dropdown = document.getElementById('ingredientsDropdown');
+  const toggle = document.getElementById('ingredientsToggle');
+  const panel = document.getElementById('ingredientsPanel');
+  if (!dropdown || !toggle || !panel) return;
+
+  toggle.addEventListener('click', () => {
+    const isOpen = dropdown.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    panel.setAttribute('aria-hidden', String(!isOpen));
+    panel.style.maxHeight = isOpen ? `${panel.scrollHeight}px` : null;
   });
-}
 
-function initZoneChips() {
-  const chipsContainer = document.getElementById('zonesChips');
-  const barrioSelect = document.getElementById('barrioSelect');
-  const envioBtn = document.querySelector('[data-delivery="envio"]');
-  if (!chipsContainer) return;
-
-  chipsContainer.addEventListener('click', (e) => {
-    const chip = e.target.closest('.zone-chip');
-    if (!chip) return;
-    const zone = chip.dataset.zone;
-    orderState.barrio = zone;
-    syncZoneChipSelection(zone);
-
-    if (envioBtn && orderState.deliveryMode !== 'envio') {
-      envioBtn.click();
-    }
-    if (barrioSelect) {
-      barrioSelect.value = zone;
-    }
-
-    const orderEl = document.getElementById('orderBuilder');
-    if (orderEl) {
-      orderEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  window.addEventListener('resize', () => {
+    if (dropdown.classList.contains('is-open')) {
+      panel.style.maxHeight = `${panel.scrollHeight}px`;
     }
   });
 }
