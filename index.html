@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chipá Magna · Artesanal | Chipás listas para hornear en CABA</title>
+
+  <meta name="description" content="Chipá Magna Artesanal en CABA. Chipás hechas a mano con fécula de mandioca y quesos reales, sin premezclas ni conservantes. Del freezer a tu horno en 15–20 minutos. Advertencia: generan felicidad inmediata.">
+  <meta name="keywords" content="chipa artesanal caba, chipa congelada buenos aires, chipa magna, chipa casera capital federal, chipa para hornear, chipa de mandioca y queso">
+  <meta name="author" content="Ruco · Estudio Digital">
+  <meta name="theme-color" content="#C8431B">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chipá Magna · Artesanal en CABA">
+  <meta property="og:description" content="Chipá artesanal de verdad: fécula de mandioca, quesos seleccionados y cero vueltas. Del freezer a tu horno en 15–20 min.">
+  <meta property="og:image" content="images/hero-chipa-pull.jpg">
+  <meta property="og:locale" content="es_AR">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo-chipa-magna.png">
+
+  <!-- Google Fonts: Fraunces (Display artesanal), Caveat (Handwritten del sello), Plus Jakarta Sans (Lectura clara) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Schema.org Local Bakery -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Chipá Magna Artesanal",
+    "description": "Emprendimiento artesanal de chipás hechas a mano con fécula de mandioca y quesos reales en CABA. Listas para hornear en casa.",
+    "url": "https://www.instagram.com/chipamagna/",
+    "sameAs": ["https://www.instagram.com/chipamagna/"],
+    "areaServed": {
+      "@type": "City",
+      "name": "Ciudad Autónoma de Buenos Aires"
+    },
+    "servesCuisine": "Artesanal Argentina · Chipá",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Textura sutil de papel artesanal -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 1. Cinta superior cálida -->
+  <div class="top-marquee" role="region" aria-label="Novedades de Chipá Magna">
+    <div class="marquee-track">
+      <span>Elaboración 100% artesanal en CABA</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Fécula de mandioca + quesos reales</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Del freezer al horno en 15–20 min</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Envíos a todo Capital Federal</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Advertencia: generan felicidad inmediata ♡</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <!-- Duplicado para loop continuo -->
+      <span>Elaboración 100% artesanal en CABA</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Fécula de mandioca + quesos reales</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Del freezer al horno en 15–20 min</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Envíos a todo Capital Federal</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+      <span>Advertencia: generan felicidad inmediata ♡</span>
+      <span class="marquee-dot" aria-hidden="true">✦</span>
+    </div>
+  </div>
+
+  <!-- 2. Header Fijo -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-lockup" aria-label="Chipá Magna Artesanal - Ir al inicio">
+        <img src="images/logo-chipa-magna.png" alt="Sello Chipá Magna Artesanal" class="brand-seal" width="48" height="48">
+        <div class="brand-text">
+          <span class="brand-name">CHIPÁ MAGNA</span>
+          <span class="brand-sub">Artesanal · CABA</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#packs">Packs y Pedido</a>
+        <a href="#ingredientes">Ingredientes</a>
+        <a href="#ritual">El Ritual</a>
+        <a href="#envios">Envíos CABA</a>
+        <a href="#faq">Dudas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#packs" class="btn btn-primary btn-sm header-order-btn" id="headerOrderBtn">
+          <span>Armar pedido</span>
+          <span class="cart-pill-count" id="headerCartCount" hidden>0</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <div class="brand-lockup">
+          <img src="images/logo-chipa-magna.png" alt="Chipá Magna" class="brand-seal" width="44" height="44">
+          <div class="brand-text">
+            <span class="brand-name">CHIPÁ MAGNA</span>
+            <span class="brand-sub">Artesanal · CABA</span>
+          </div>
+        </div>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Cerrar menú">&times;</button>
+      </div>
+      <nav class="mobile-nav">
+        <a href="#packs" class="mobile-nav-link">Packs y Armador de Pedido</a>
+        <a href="#ingredientes" class="mobile-nav-link">Ingredientes Reales</a>
+        <a href="#ritual" class="mobile-nav-link">Ritual para despertar la chipá</a>
+        <a href="#envios" class="mobile-nav-link">Envíos y Zonas en CABA</a>
+        <a href="#faq" class="mobile-nav-link">Preguntas Frecuentes</a>
+      </nav>
+      <div class="mobile-drawer-foot">
+        <a href="#packs" class="btn btn-primary btn-block mobile-nav-link">Armar mi pedido ahora</a>
+        <a href="https://www.instagram.com/chipamagna/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">Seguir en @chipamagna</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. HERO CON LLUVIA ANIMADA DE CHIPÁS -->
+  <main>
+    <section class="hero" id="inicio">
+      <!-- Canvas interactivo de chipás cayendo -->
+      <canvas id="chipaHeroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <!-- Halo cálido de legibilidad sobre el centro -->
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Columna Editorial -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Hechas a mano en CABA · Listas para tu horno</span>
+          </div>
+
+          <h1 class="hero-title">
+            Chipá artesanal <span class="title-accent">de verdad.</span>
+            <span class="title-script">Infladitas, doradas y bien queseras.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Amasadas en tandas chicas con <strong>fécula de mandioca</strong> y <strong>quesos reales seleccionados</strong> — sin premezclas ni secretos raros. Te llegan frías a tu casa en CABA para que las despiertes en tu horno cuando pinten los mates.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#packs" class="btn btn-primary btn-lg">
+              <span>Armar mi pedido</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#ritual" class="btn btn-soft btn-lg">
+              <span>Ver el ritual de horneado</span>
+            </a>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-pill">
+              <span class="trust-icon" aria-hidden="true">🧀</span>
+              <span>Quesos reales, cero saborizantes</span>
+            </div>
+            <div class="trust-pill">
+              <span class="trust-icon" aria-hidden="true">🔥</span>
+              <span>15 a 20 min de horno</span>
+            </div>
+            <div class="trust-pill">
+              <span class="trust-icon" aria-hidden="true">🛵</span>
+              <span>Envíos en todo CABA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Visual (Foto editorial + Sello rotativo de marca) -->
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img
+              src="images/hero-chipa-pull.jpg"
+              alt="Manos abriendo una chipá artesanal recién horneada de Chipá Magna con queso derretido"
+              class="hero-photo"
+              width="800"
+              height="600"
+            >
+            <!-- Sello oficial flotante -->
+            <div class="hero-floating-seal" title="Chipá Magna Artesanal">
+              <img src="images/logo-chipa-magna.png" alt="Logo Chipá Magna Artesanal" width="136" height="136">
+            </div>
+
+            <!-- Tarjeta cálida flotante -->
+            <div class="hero-floating-note">
+              <span class="note-tag">Recién salidas del horno</span>
+              <p class="note-script">“Advertencia: generan felicidad inmediata.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles lúdicos de la lluvia de chipás -->
+      <div class="container hero-canvas-bar">
+        <div class="canvas-controls">
+          <button type="button" class="canvas-chip-btn" id="burstChipasBtn" title="¡Tirar más chipás!">
+            <span aria-hidden="true">✨</span>
+            <span>Más lluvia de chipás</span>
+          </button>
+          <button type="button" class="canvas-chip-btn is-subtle" id="toggleRainBtn" aria-pressed="false">
+            <span id="toggleRainLabel">Pausar fondo</span>
+          </button>
+        </div>
+        <a href="#info-rapida" class="scroll-hint" aria-label="Deslizar hacia abajo">
+          <span>Descubrí más</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. ACCESO RÁPIDO A LA INFO CLAVE -->
+    <section class="quick-info-section" id="info-rapida">
+      <div class="container">
+        <div class="quick-info-grid">
+          <article class="quick-card reveal">
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 2 8h10c0-3 2-5 2-8a7 7 0 0 0-7-7Z"/><path d="M9 21h6"/><path d="M10 17v4"/><path d="M14 17v4"/></svg>
+            </div>
+            <h3>¿Cómo vienen?</h3>
+            <p>En bolsitas congeladas, listas para sacar del freezer y mandar directo al horno bien fuerte. También horneamos por encargo.</p>
+          </article>
+
+          <article class="quick-card reveal">
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Ingredientes reales</h3>
+            <p>Fécula de mandioca, quesos estacionados y semiduros, huevo y manteca de verdad. Nada de harinas de relleno ni aditivos.</p>
+          </article>
+
+          <article class="quick-card reveal">
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+            </div>
+            <h3>Entregas en CABA</h3>
+            <p>Llegamos a tu barrio con envío coordinado o podés retirar por punto de entrega en Capital. Siempre frías y bien cuidadas.</p>
+          </article>
+
+          <article class="quick-card reveal">
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <h3>Pedido sin vueltas</h3>
+            <p>Elegís tus packs acá abajo y en un clic se arma el mensaje listo para mandarnos por WhatsApp y coordinar día.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CATÁLOGO DE PACKS + ARMADOR DE PEDIDO INTERACTIVO -->
+    <section class="section packs-section" id="packs">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Directo al freezer o a la mesa</span>
+          <h2 class="section-title">Elegí tus packs y armá tu pedido</h2>
+          <p class="section-desc">
+            Sumá los formatos que quieras. Nosotros te mostramos cuántas chipás rinden aprox. y te dejamos el pedido armado para enviar por WhatsApp sin tener que escribir de más.
+          </p>
+        </div>
+
+        <div class="packs-layout">
+          <!-- Lista de Packs (renderizada dinámicamente desde js/main.js para fácil actualización) -->
+          <div class="packs-column">
+            <div class="packs-grid" id="packsGrid" aria-live="polite">
+              <!-- Cards inyectadas por JS -->
+            </div>
+
+            <!-- Banner visual horizontal de acompañamiento -->
+            <div class="packs-photo-strip reveal">
+              <img src="images/packs-bandeja.jpg" alt="Bandeja de chipás doradas recién salidas del horno junto a un mate" width="600" height="450" loading="lazy">
+              <div class="strip-copy">
+                <span class="strip-script">Tip de la casa</span>
+                <h3>¿Tenés una juntada, oficina o cafetería?</h3>
+                <p>Hacemos packs por mayor y pedidos especiales para eventos en CABA. Avisanos con 48 hs de anticipación y te preparamos la tanda fresca.</p>
+                <button type="button" class="btn btn-outline btn-sm" id="wholesaleBtn">Consultar por eventos / mayorista</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Resumen / Armador de WhatsApp -->
+          <aside class="order-builder reveal" id="orderBuilder" aria-label="Resumen de tu pedido">
+            <div class="order-builder-head">
+              <div class="order-head-title">
+                <span class="order-badge-dot" aria-hidden="true"></span>
+                <h3>Tu pedido</h3>
+              </div>
+              <span class="order-yield-tag" id="orderYieldTag">0 chipás aprox.</span>
+            </div>
+
+            <!-- Items seleccionados -->
+            <div class="order-items-box" id="orderItemsBox">
+              <div class="order-empty" id="orderEmptyState">
+                <img src="images/chipa-sprite-1.png" alt="" class="empty-chipa-icon" width="54" height="48" aria-hidden="true">
+                <p>Todavía no sumaste ningún pack.</p>
+                <span>Tocá <strong>+</strong> en los packs de la izquierda para empezar.</span>
+              </div>
+              <ul class="order-items-list" id="orderItemsList" hidden></ul>
+            </div>
+
+            <!-- Opciones rápidas de entrega -->
+            <div class="order-form">
+              <div class="form-field">
+                <label class="field-label">¿Cómo las querés recibir?</label>
+                <div class="segmented-control" role="radiogroup" aria-label="Modalidad de entrega">
+                  <button type="button" class="seg-btn is-active" data-delivery="envio" aria-checked="true" role="radio">🛵 Envío en CABA</button>
+                  <button type="button" class="seg-btn" data-delivery="retiro" aria-checked="false" role="radio">🛍️ Retiro</button>
+                </div>
+              </div>
+
+              <div class="form-field" id="barrioField">
+                <label for="barrioSelect" class="field-label">Tu barrio en CABA</label>
+                <select id="barrioSelect" class="field-input">
+                  <option value="">Elegí tu barrio...</option>
+                  <option value="Palermo">Palermo</option>
+                  <option value="Belgrano">Belgrano</option>
+                  <option value="Colegiales">Colegiales</option>
+                  <option value="Villa Crespo">Villa Crespo</option>
+                  <option value="Chacarita">Chacarita</option>
+                  <option value="Caballito">Caballito</option>
+                  <option value="Almagro">Almagro</option>
+                  <option value="Recoleta">Recoleta</option>
+                  <option value="Núñez">Núñez</option>
+                  <option value="Villa Urquiza">Villa Urquiza</option>
+                  <option value="Villa Devoto">Villa Devoto</option>
+                  <option value="Flores">Flores</option>
+                  <option value="San Telmo / Centro">San Telmo / Centro</option>
+                  <option value="Puerto Madero">Puerto Madero</option>
+                  <option value="Otro barrio de CABA">Otro barrio de CABA</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label">Formato preferido</label>
+                <div class="segmented-control" role="radiogroup" aria-label="Formato de las chipás">
+                  <button type="button" class="seg-btn is-active" data-format="Congeladas para hornear" aria-checked="true" role="radio">❄️ Congeladas</button>
+                  <button type="button" class="seg-btn" data-format="Recién horneadas (a coordinar)" aria-checked="false" role="radio">🔥 Horneadas</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="orderNote" class="field-label">Nota o aclaración <span class="label-opt">(opcional)</span></label>
+                <input type="text" id="orderNote" class="field-input" placeholder="Ej: para el sábado a la tarde, sin ajo...">
+              </div>
+            </div>
+
+            <!-- Totales y botón WhatsApp -->
+            <div class="order-summary-foot">
+              <div class="order-total-row">
+                <span>Total estimado</span>
+                <strong id="orderTotalPrice">$0</strong>
+              </div>
+              <p class="order-disclaimer">* Valores de referencia modificables según lista vigente. El costo de envío se confirma por barrio.</p>
+              <button type="button" class="btn btn-whatsapp btn-block btn-lg" id="sendWhatsappBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.506 2 2.01 6.494 2.01 12.018c0 1.766.462 3.49 1.339 5.011L2 22l5.109-1.34a9.974 9.974 0 0 0 4.922 1.298h.004c5.524 0 10.02-4.494 10.02-10.018A9.956 9.956 0 0 0 19.12 4.93 9.947 9.947 0 0 0 12.031 2zm5.817 14.236c-.246.693-1.434 1.326-1.976 1.408-.506.076-1.147.108-1.852-.116-.426-.135-.973-.317-1.675-.62-2.948-1.272-4.873-4.242-5.02-4.438-.147-.196-1.198-1.595-1.198-3.043 0-1.448.759-2.16 1.028-2.454.27-.294.588-.368.784-.368.196 0 .392.002.564.01.181.009.424-.069.664.507.245.588.833 2.036.907 2.183.073.147.122.318.024.514-.098.196-.147.319-.294.49-.147.171-.309.383-.441.514-.147.147-.3.307-.129.601.171.294.762 1.258 1.637 2.038 1.124 1.003 2.072 1.314 2.366 1.461.294.147.466.122.637-.074.172-.196.735-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.564.343.073.123.073.711-.173 1.404z"/></svg>
+                <span>Enviar pedido por WhatsApp</span>
+              </button>
+              <button type="button" class="btn-clear-order" id="clearOrderBtn" hidden>Vaciar pedido</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INGREDIENTES Y CONFIANZA ARTESANAL -->
+    <section class="section ingredients-section" id="ingredientes">
+      <div class="container ingredients-grid">
+        <div class="ingredients-media reveal">
+          <div class="media-stack">
+            <img
+              src="images/ingredientes-artesanal.jpg"
+              alt="Fécula de mandioca, quesos seleccionados, huevos de campo, manteca y chipás artesanales sobre mesa de madera"
+              class="ingredients-photo"
+              width="800"
+              height="600"
+              loading="lazy"
+            >
+            <div class="ingredient-badge-card">
+              <span class="badge-big">0%</span>
+              <span class="badge-text">Premezclas industriales, conservantes ni saborizantes artificiales.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ingredients-copy reveal">
+          <span class="section-kicker">Honestidad en cada bocado</span>
+          <h2 class="section-title">Sin misterios: sabés exactamente qué estás comiendo.</h2>
+          <p class="ingredients-intro">
+            En <strong>Chipá Magna</strong> creemos que una buena chipá no necesita chamuyo ni fórmulas raras. Solo buena materia prima, paciencia en el amasado y mucho queso de verdad.
+          </p>
+
+          <ul class="ingredients-list">
+            <li>
+              <span class="ing-bullet" aria-hidden="true">01</span>
+              <div>
+                <h4>Fécula de mandioca de primera</h4>
+                <p>Le da esa textura elástica, liviana y crocante por fuera que se deshace apenas la abrís tibia.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ing-bullet" aria-hidden="true">02</span>
+              <div>
+                <h4>Blend de quesos reales seleccionados</h4>
+                <p>Combinamos queso semiduro que funde increíble con queso duro estacionado para ese sabor intenso y doradito inconfundible.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ing-bullet" aria-hidden="true">03</span>
+              <div>
+                <h4>Huevos, manteca real y amasado a mano</h4>
+                <p>Trabajamos en tandas chicas, boleando una por una y congelando en su punto justo para que te lleguen impecables.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="celiac-note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <p><strong>Dato transparente:</strong> Nuestra receta no lleva harina de trigo (solo fécula de mandioca). Si tenés celiaquía estricta, escribinos antes para consultar por elaboración sin contaminación cruzada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RITUAL PARA DESPERTAR LA CHIPÁ (SECCIÓN INSIGNIA DEL FLYER + TIMER INTERACTIVO) -->
+    <section class="section ritual-section" id="ritual">
+      <div class="container">
+        <div class="ritual-card-shell reveal">
+          <!-- Encabezado con cinta pincelada igual al sello original -->
+          <div class="ritual-header">
+            <div class="ritual-mini-logo">
+              <img src="images/logo-chipa-magna.png" alt="Chipá Magna" width="66" height="66" loading="lazy">
+            </div>
+            <div class="brush-ribbon">
+              <h2>Ritual para despertar la chipá</h2>
+            </div>
+            <p class="ritual-subtitle">
+              <span class="rule-line" aria-hidden="true"></span>
+              <span>CONSEJOS PARA UNA COCCIÓN PERFECTA</span>
+              <span class="rule-line" aria-hidden="true"></span>
+            </p>
+          </div>
+
+          <!-- Los 4 pasos fieles al flyer de la marca -->
+          <div class="ritual-steps-grid">
+            <article class="ritual-step">
+              <div class="step-top">
+                <span class="step-num">1</span>
+                <div class="step-icon" aria-hidden="true">
+                  <!-- Horno dibujado -->
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="7" y="8" width="34" height="32" rx="4"/>
+                    <line x1="7" y1="16" x2="41" y2="16"/>
+                    <circle cx="15" cy="12" r="1.5" fill="currentColor"/>
+                    <circle cx="24" cy="12" r="1.5" fill="currentColor"/>
+                    <circle cx="33" cy="12" r="1.5" fill="currentColor"/>
+                    <rect x="12" y="21" width="24" height="14" rx="2"/>
+                    <path d="M18 31c1-2-1-4 0-6M24 31c1-2-1-4 0-6M30 31c1-2-1-4 0-6"/>
+                  </svg>
+                </div>
+              </div>
+              <h3>Precalentá el horno</h3>
+              <p>Fuerte, entre <strong>200 y 220 °C</strong>. Un buen golpe de calor inicial hace que inflen perfecto y no se chaten.</p>
+            </article>
+
+            <article class="ritual-step">
+              <div class="step-top">
+                <span class="step-num">2</span>
+                <div class="step-icon" aria-hidden="true">
+                  <!-- Placa con chipás separadas -->
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 17h32l3 18H5l3-18Z"/>
+                    <circle cx="16" cy="23" r="2.6"/>
+                    <circle cx="24" cy="23" r="2.6"/>
+                    <circle cx="32" cy="23" r="2.6"/>
+                    <circle cx="15" cy="30" r="2.6"/>
+                    <circle cx="24" cy="30" r="2.6"/>
+                    <circle cx="33" cy="30" r="2.6"/>
+                    <path d="M24 8v4M17 10l2 3M31 10l-2 3"/>
+                  </svg>
+                </div>
+              </div>
+              <h3>¡Dales espacio!</h3>
+              <p>Colocá las chipás en una placa dejando <strong>bastante separación</strong> entre ellas. ¡No las juntes! (Van directo del freezer, sin descongelar).</p>
+            </article>
+
+            <article class="ritual-step">
+              <div class="step-top">
+                <span class="step-num">3</span>
+                <div class="step-icon" aria-hidden="true">
+                  <!-- Trío de chipás creciendo -->
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="16" cy="27" rx="8" ry="6.5"/>
+                    <ellipse cx="32" cy="28" rx="8" ry="6.5"/>
+                    <ellipse cx="24" cy="33" rx="9" ry="7" fill="var(--bg-paper)"/>
+                    <circle cx="21" cy="31" r="0.9" fill="currentColor"/>
+                    <circle cx="26" cy="33" r="0.9" fill="currentColor"/>
+                    <circle cx="24" cy="29" r="0.9" fill="currentColor"/>
+                    <path d="M24 10v5M17 12l2 4M31 12l-2 4"/>
+                  </svg>
+                </div>
+              </div>
+              <h3>Dejá que hagan lo suyo</h3>
+              <p>Durante la cocción, primero se expanden y pueden bajar un poquito antes de volver a crecer. Necesitan espacio para desarrollarse sin pegarse entre sí.</p>
+            </article>
+
+            <article class="ritual-step">
+              <div class="step-top">
+                <span class="step-num">4</span>
+                <div class="step-icon" aria-hidden="true">
+                  <!-- Reloj 15-20 min -->
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="24" cy="27" r="13"/>
+                    <path d="M24 20v7l5 3"/>
+                    <path d="M24 7v4M15 10l2.5 3M33 10l-2.5 3"/>
+                  </svg>
+                </div>
+              </div>
+              <h3>A disfrutar</h3>
+              <p>Horneá aproximadamente <strong>15–20 minutos</strong>, hasta que estén infladitas, perfumando toda la cocina y bien doradas.</p>
+            </article>
+          </div>
+
+          <!-- Bonus Interactivo: Timer del Ritual + Ver Sello Original -->
+          <div class="ritual-interactive-bar">
+            <div class="oven-timer-widget" id="ovenTimerWidget">
+              <div class="timer-left">
+                <span class="timer-kicker">⏱️ Timer del Ritual (para cuando ya las tenés en el horno)</span>
+                <div class="timer-display-row">
+                  <span class="timer-clock" id="timerClock">18:00</span>
+                  <div class="timer-presets" role="group" aria-label="Elegir minutos">
+                    <button type="button" class="preset-btn" data-minutes="15">15m</button>
+                    <button type="button" class="preset-btn is-active" data-minutes="18">18m</button>
+                    <button type="button" class="preset-btn" data-minutes="20">20m</button>
+                  </div>
+                </div>
+                <p class="timer-status" id="timerStatus">Horno precalentado a 200–220 °C y placa lista. ¡Dale play cuando entren!</p>
+                <div class="timer-progress-track" aria-hidden="true">
+                  <div class="timer-progress-fill" id="timerProgressFill"></div>
+                </div>
+              </div>
+              <div class="timer-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="timerStartBtn">Iniciar timer</button>
+                <button type="button" class="btn btn-outline btn-sm" id="timerResetBtn">Reiniciar</button>
+              </div>
+            </div>
+
+            <div class="ritual-seal-preview">
+              <button type="button" class="seal-preview-btn" id="openRitualModalBtn" aria-label="Ver sello original del ritual en tamaño grande">
+                <img src="images/ritual-sello.png" alt="Sello ilustrado Ritual para despertar la chipá" width="96" height="96" loading="lazy">
+                <span class="seal-preview-text">
+                  <strong>Ver sello original</strong>
+                  <small>El que viene en cada pack</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Frase insignia del cierre del flyer -->
+          <div class="ritual-warning">
+            <span class="warning-rays" aria-hidden="true">╲ ╱</span>
+            <p class="warning-script">Advertencia: generan felicidad inmediata.</p>
+            <div class="warning-heart" aria-hidden="true">
+              <span class="rule-line"></span>
+              <svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-9-5.6-9-12.2C3 4.5 5.4 2 8.4 2c1.8 0 3.1.9 3.6 2.1C12.5 2.9 13.8 2 15.6 2 18.6 2 21 4.5 21 7.8 21 14.4 12 20 12 20Z"/></svg>
+              <span class="rule-line"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ENVÍOS Y ZONAS EN CABA -->
+    <section class="section delivery-section" id="envios">
+      <div class="container">
+        <div class="delivery-grid">
+          <div class="delivery-info reveal">
+            <span class="section-kicker">Cómo funciona</span>
+            <h2 class="section-title">De nuestra cocina a tu freezer en CABA</h2>
+            <p class="section-desc">
+              Queremos que pedir sea tan simple como prender el horno. Así coordinamos cada entrega:
+            </p>
+
+            <ol class="delivery-steps">
+              <li>
+                <span class="d-step-badge">1</span>
+                <div>
+                  <h4>Armás tu pedido acá o por WhatsApp</h4>
+                  <p>Elegís los packs y nos contás tu barrio en CABA (o si preferís pasar a retirar).</p>
+                </div>
+              </li>
+              <li>
+                <span class="d-step-badge">2</span>
+                <div>
+                  <h4>Confirmamos día y franja horaria</h4>
+                  <p>Te respondemos rápido con el valor del envío y coordinamos el horario que te quede cómodo.</p>
+                </div>
+              </li>
+              <li>
+                <span class="d-step-badge">3</span>
+                <div>
+                  <h4>Recibís tus chipás frías listas para hornear</h4>
+                  <p>Viajan conservando cadena de frío para que vayan directo al freezer… o derecho a la placa.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="delivery-zones-card reveal">
+            <div class="zones-head">
+              <h3>Barrios donde entregamos</h3>
+              <span class="zones-pill">Todo Capital Federal</span>
+            </div>
+            <p class="zones-sub">Tocá tu barrio para dejarlo preseleccionado en el armador de pedidos:</p>
+            <div class="zones-chips" id="zonesChips">
+              <button type="button" class="zone-chip" data-zone="Palermo">Palermo</button>
+              <button type="button" class="zone-chip" data-zone="Belgrano">Belgrano</button>
+              <button type="button" class="zone-chip" data-zone="Colegiales">Colegiales</button>
+              <button type="button" class="zone-chip" data-zone="Villa Crespo">Villa Crespo</button>
+              <button type="button" class="zone-chip" data-zone="Chacarita">Chacarita</button>
+              <button type="button" class="zone-chip" data-zone="Caballito">Caballito</button>
+              <button type="button" class="zone-chip" data-zone="Almagro">Almagro</button>
+              <button type="button" class="zone-chip" data-zone="Recoleta">Recoleta</button>
+              <button type="button" class="zone-chip" data-zone="Núñez">Núñez</button>
+              <button type="button" class="zone-chip" data-zone="Villa Urquiza">Villa Urquiza</button>
+              <button type="button" class="zone-chip" data-zone="Villa Devoto">Villa Devoto</button>
+              <button type="button" class="zone-chip" data-zone="Flores">Flores</button>
+              <button type="button" class="zone-chip" data-zone="San Telmo / Centro">San Telmo</button>
+              <button type="button" class="zone-chip" data-zone="Puerto Madero">Puerto Madero</button>
+            </div>
+
+            <div class="payment-box">
+              <h4>Medios de pago aceptados</h4>
+              <div class="payment-tags">
+                <span>💸 Transferencia bancaria</span>
+                <span>📱 Mercado Pago</span>
+                <span>💵 Efectivo al retirar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PREGUNTAS FRECUENTES -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header centered reveal">
+          <span class="section-kicker">Sacate todas las dudas</span>
+          <h2 class="section-title">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Hay que descongelarlas antes de meterlas al horno?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" style="max-height: 220px;">
+              <p>¡No! Van <strong>directo del freezer al horno bien precalentado (200–220 °C)</strong>. Así mantienen su forma, crecen parejito y quedan crocantes por fuera y bien tiernas por dentro.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto tiempo duran en el freezer?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p>Bien cerradas en su bolsa en el freezer se conservan impecables hasta <strong>3 meses</strong>. Lo difícil suele ser que duren más de una semana…</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto rinde cada pack? ¿Qué me conviene pedir?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p>El pack de <strong>500 g</strong> trae aprox. 16 a 18 chipás (ideal para 2 a 3 personas o dos meriendas). El de <strong>1 kg</strong> trae aprox. 32 a 36 chipás y es el favorito para tener stock en el freezer o llevar a una juntada.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Se pueden hacer en freidora de aire (Airfryer)?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p>¡Sí, salen espectaculares! Precalentá la airfryer a <strong>180–190 °C</strong>, ponelas con espacio entre sí (sin encimar) y cocinalas entre <strong>10 y 14 minutos</strong> hasta que estén doraditas.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Con cuánta anticipación tengo que pedir?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p>Como elaboramos en tandas chicas artesanales, te recomendamos escribirnos con <strong>24 hs de anticipación</strong> (y 48 hs para pedidos grandes o eventos). Igual siempre consultanos por stock del día, ¡a veces hay tanda recién salida!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA FINAL + INSTAGRAM -->
+    <section class="section final-cta-section">
+      <div class="container">
+        <div class="final-cta-card reveal">
+          <img src="images/logo-chipa-magna.png" alt="Chipá Magna Artesanal" class="final-seal" width="110" height="110" loading="lazy">
+          <span class="final-script">¿Ya pusiste a calentar el agua del mate?</span>
+          <h2>Tentate hoy y tené chipás artesanales listas en tu freezer</h2>
+          <p>Escribinos directo por WhatsApp o chusmeá nuestras tandas del día en Instagram.</p>
+          <div class="final-cta-buttons">
+            <a href="#packs" class="btn btn-cream btn-lg">Armar mi pedido</a>
+            <a href="https://www.instagram.com/chipamagna/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <span>@chipamagna</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/logo-chipa-magna.png" alt="Chipá Magna Artesanal" width="52" height="52" loading="lazy">
+        <div>
+          <strong>CHIPÁ MAGNA · ARTESANAL</strong>
+          <p>Ciudad Autónoma de Buenos Aires · Hechas a mano con ingredientes reales.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#packs">Packs</a>
+        <a href="#ingredientes">Ingredientes</a>
+        <a href="#ritual">El Ritual</a>
+        <a href="#envios">Envíos</a>
+        <a href="https://www.instagram.com/chipamagna/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+
+      <div class="footer-copy">
+        <p>© <span id="currentYear">2026</span> Chipá Magna Artesanal. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dock móvil fijo inferior -->
+  <div class="mobile-cart-dock" id="mobileCartDock" aria-hidden="true">
+    <div class="dock-info">
+      <strong id="dockTotal">$0</strong>
+      <span id="dockCount">Armá tu pedido en CABA</span>
+    </div>
+    <a href="#orderBuilder" class="btn btn-primary btn-sm" id="dockActionBtn">Ver pedido</a>
+  </div>
+
+  <!-- Modal Lightbox del Sello Original del Ritual -->
+  <div class="modal-backdrop" id="ritualModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ritualModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeRitualModalBtn" aria-label="Cerrar">&times;</button>
+      <h3 id="ritualModalTitle" class="sr-only">Sello original: Ritual para despertar la chipá</h3>
+      <img src="images/ritual-sello.png" alt="Sello ilustrado de Chipá Magna con los 4 pasos del Ritual para despertar la chipá" class="modal-seal-img">
+      <p class="modal-caption">El sello ilustrado que acompaña cada bolsita de Chipá Magna ♡</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/falling-chipas.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
