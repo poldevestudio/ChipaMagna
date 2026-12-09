@@ -60,6 +60,17 @@ const CHIPAMAGNA_CONFIG = {
       price: 29800,
       badge: 'Mejor precio x kg',
       description: 'Cuatro bolsas de 500 g (podés combinar sabores). Ideal para oficinas, cumpleaños o compartir entre amigos.'
+    },
+    {
+      id: 'mayorista-10kg',
+      name: 'Pack Mayorista Comercios',
+      weight: '10 kg',
+      yieldUnits: 340,
+      yieldLabel: '~320 a 360 chipás',
+      price: 128000,
+      badge: 'Precio especial · +10 kg',
+      isWholesale: true,
+      description: 'Tarifa diferencial para cafeterías, bares y revendedores en CABA. Bolsas fraccionadas listas para hornear a demanda.'
     }
   ]
 };
@@ -89,6 +100,7 @@ function openWhatsApp(message) {
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndDrawer();
+  initHeroFirstScrollSnap();
   renderPacks();
   initOrderBuilder();
   initIngredientsDropdown();
@@ -151,8 +163,147 @@ function initHeaderAndDrawer() {
 }
 
 /* ==========================================================================
+   1.5 Primer Scroll suave del Hero hacia la tarjeta Mayorista (+10 kg)
+   Solo actúa cuando la tarjeta queda debajo del primer pliegue (móvil/tablet)
+   y se desliza con easing suave sin saltos bruscos.
+   ========================================================================== */
+function initHeroFirstScrollSnap() {
+  const targetCard = document.getElementById('mayorista');
+  const header = document.getElementById('siteHeader');
+  if (!targetCard) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  let firstScrollConsumed = window.scrollY > 40;
+  let animFrameId = null;
+  let isAnimating = false;
+  let touchStartY = null;
+
+  function isOverlayOpen() {
+    const drawer = document.getElementById('mobileDrawer');
+    const modal = document.getElementById('ritualModal');
+    return Boolean(
+      (drawer && drawer.classList.contains('is-open')) ||
+      (modal && modal.classList.contains('is-open'))
+    );
+  }
+
+  function cancelSmoothGlide() {
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+    isAnimating = false;
+  }
+
+  function smoothGlideToCard() {
+    const headerHeight = header ? header.getBoundingClientRect().height : 72;
+    const targetTop = Math.max(0, targetCard.getBoundingClientRect().top + window.scrollY - headerHeight - 14);
+    const startY = window.scrollY;
+    const distance = targetTop - startY;
+
+    // Si la tarjeta ya está visible a la par (ej. en escritorio), no interceptar el scroll
+    if (distance < 120) {
+      firstScrollConsumed = true;
+      return false;
+    }
+
+    firstScrollConsumed = true;
+    isAnimating = true;
+
+    const duration = 640;
+    const startTime = performance.now();
+
+    function step(now) {
+      if (!isAnimating) return;
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Curva suave cubic ease-out (arranca suave y frena justo en la tarjeta)
+      const eased = 1 - Math.pow(1 - t, 3);
+      window.scrollTo({ top: startY + distance * eased, behavior: 'instant' });
+
+      if (t < 1) {
+        animFrameId = requestAnimationFrame(step);
+      } else {
+        animFrameId = null;
+        isAnimating = false;
+      }
+    }
+
+    animFrameId = requestAnimationFrame(step);
+    return true;
+  }
+
+  // Si el usuario ya bajó por otro medio (ej. click en botón/menú), no intervenir
+  window.addEventListener('scroll', () => {
+    if (!isAnimating && window.scrollY > 80) {
+      firstScrollConsumed = true;
+    }
+  }, { passive: true });
+
+  // Rueda / trackpad
+  window.addEventListener('wheel', (e) => {
+    if (isAnimating) {
+      if (e.deltaY < -8) {
+        cancelSmoothGlide();
+      } else {
+        e.preventDefault();
+      }
+      return;
+    }
+    if (firstScrollConsumed || isOverlayOpen()) return;
+    if (window.scrollY <= 40 && e.deltaY > 10) {
+      const started = smoothGlideToCard();
+      if (started) e.preventDefault();
+    }
+  }, { passive: false });
+
+  // Touch en celular/tablet
+  window.addEventListener('touchstart', (e) => {
+    if (isAnimating) {
+      cancelSmoothGlide();
+      return;
+    }
+    if (firstScrollConsumed || isOverlayOpen() || window.scrollY > 40) {
+      touchStartY = null;
+      return;
+    }
+    if (e.touches && e.touches.length === 1) {
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (touchStartY === null || firstScrollConsumed || isOverlayOpen()) return;
+    const currentY = e.touches && e.touches[0] ? e.touches[0].clientY : touchStartY;
+    const deltaY = touchStartY - currentY;
+    if (deltaY > 28 && window.scrollY <= 40) {
+      touchStartY = null;
+      const started = smoothGlideToCard();
+      if (started) e.preventDefault();
+    }
+  }, { passive: false });
+
+  window.addEventListener('touchend', () => {
+    touchStartY = null;
+  }, { passive: true });
+}
+
+/* ==========================================================================
    2. Render de Packs & Armador de Pedido
    ========================================================================== */
+function setPackQuantity(packId, nextQty) {
+  const safeQty = Math.max(0, nextQty);
+  if (safeQty === 0) {
+    delete orderState.quantities[packId];
+  } else {
+    orderState.quantities[packId] = safeQty;
+  }
+  updatePackCardUI(packId, safeQty);
+  updateOrderSummaryUI();
+}
+
 function renderPacks() {
   const grid = document.getElementById('packsGrid');
   if (!grid) return;
@@ -160,7 +311,7 @@ function renderPacks() {
   grid.innerHTML = CHIPAMAGNA_CONFIG.packs.map((pack) => {
     const qty = orderState.quantities[pack.id] || 0;
     return `
-      <article class="pack-card ${qty > 0 ? 'has-qty' : ''}" data-pack-id="${pack.id}">
+      <article class="pack-card ${pack.isWholesale ? 'is-wholesale' : ''} ${qty > 0 ? 'has-qty' : ''}" data-pack-id="${pack.id}">
         ${pack.badge ? `<span class="pack-badge">${pack.badge}</span>` : ''}
         <div>
           <div class="pack-meta-row">
@@ -187,14 +338,7 @@ function renderPacks() {
     if (!btn) return;
     const id = btn.dataset.id;
     const delta = btn.dataset.action === 'inc' ? 1 : -1;
-    const nextQty = Math.max(0, (orderState.quantities[id] || 0) + delta);
-    if (nextQty === 0) {
-      delete orderState.quantities[id];
-    } else {
-      orderState.quantities[id] = nextQty;
-    }
-    updatePackCardUI(id, nextQty);
-    updateOrderSummaryUI();
+    setPackQuantity(id, (orderState.quantities[id] || 0) + delta);
   });
 }
 
@@ -206,10 +350,6 @@ function updatePackCardUI(packId, qty) {
   const decBtn = card.querySelector('[data-action="dec"]');
   if (valEl) valEl.textContent = qty;
   if (decBtn) decBtn.disabled = qty === 0;
-}
-
-function getTotalPackCount() {
-  return Object.values(orderState.quantities).reduce((sum, n) => sum + n, 0);
 }
 
 function updateOrderSummaryUI() {
@@ -236,11 +376,17 @@ function updateOrderSummaryUI() {
       totalPacks += qty;
       rows.push(`
         <li class="order-item-row">
-          <div>
+          <div class="order-item-meta">
             <span class="order-item-name">${qty} × ${pack.name} (${pack.weight})</span>
-            <span class="order-item-sub">~${qty * pack.yieldUnits} chipás aprox.</span>
+            <span class="order-item-sub">~${qty * pack.yieldUnits} chipás aprox.${pack.isWholesale ? ' · Especial mayorista' : ''}</span>
           </div>
-          <span class="order-item-price">${formatARS(subtotal)}</span>
+          <div class="order-item-actions">
+            <span class="order-item-price">${formatARS(subtotal)}</span>
+            <div class="mini-stepper" aria-label="Ajustar cantidad de ${pack.name}">
+              <button type="button" class="mini-qty-btn" data-action="dec" data-id="${pack.id}" aria-label="Quitar uno">−</button>
+              <button type="button" class="mini-qty-btn" data-action="inc" data-id="${pack.id}" aria-label="Sumar uno">+</button>
+            </div>
+          </div>
         </li>
       `);
     }
@@ -288,6 +434,18 @@ function initOrderBuilder() {
   const sendBtn = document.getElementById('sendWhatsappBtn');
   const clearBtn = document.getElementById('clearOrderBtn');
   const wholesaleBtn = document.getElementById('wholesaleBtn');
+  const orderItemsList = document.getElementById('orderItemsList');
+  const orderBuilder = document.getElementById('orderBuilder');
+
+  if (orderItemsList) {
+    orderItemsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('.mini-qty-btn');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const delta = btn.dataset.action === 'inc' ? 1 : -1;
+      setPackQuantity(id, (orderState.quantities[id] || 0) + delta);
+    });
+  }
 
   deliveryBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -340,8 +498,18 @@ function initOrderBuilder() {
 
   if (wholesaleBtn) {
     wholesaleBtn.addEventListener('click', () => {
-      const msg = '¡Hola Chipá Magna! 🧀 Quería consultar por packs por mayor / pedido para un evento en CABA. ¿Cómo manejan cantidades y anticipación?';
-      openWhatsApp(msg);
+      const wholesaleId = 'mayorista-10kg';
+      const currentQty = orderState.quantities[wholesaleId] || 0;
+      if (currentQty === 0) {
+        setPackQuantity(wholesaleId, 1);
+      }
+      if (orderBuilder) {
+        orderBuilder.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        orderBuilder.classList.remove('is-highlighted');
+        void orderBuilder.offsetWidth;
+        orderBuilder.classList.add('is-highlighted');
+        window.setTimeout(() => orderBuilder.classList.remove('is-highlighted'), 1400);
+      }
     });
   }
 
@@ -354,6 +522,7 @@ function initOrderBuilder() {
         message = '¡Hola Chipá Magna! 🧀 Estaba viendo la web y quiero hacer un pedido de chipás artesanales en CABA. ¿Qué variedades y días de entrega tienen disponibles?';
       } else {
         let total = 0;
+        const hasWholesale = selectedPacks.some((p) => p.isWholesale);
         const lines = selectedPacks.map((p) => {
           const qty = orderState.quantities[p.id];
           total += qty * p.price;
@@ -365,7 +534,9 @@ function initOrderBuilder() {
           : '🛍️ Entrega: Retiro a coordinar en CABA';
 
         message = [
-          '¡Hola Chipá Magna! 🧀 Quiero armar este pedido desde la web:',
+          hasWholesale
+            ? '¡Hola Chipá Magna! 🧀 Quiero hacer un pedido MAYORISTA (precio especial desde 10 kg) desde la web:'
+            : '¡Hola Chipá Magna! 🧀 Quiero armar este pedido desde la web:',
           '',
           ...lines,
           '',
@@ -554,9 +725,18 @@ function initFaqAccordion() {
   const list = document.getElementById('faqList');
   if (!list) return;
 
-  // Abrir el primer ítem por defecto
+  // Abrir el primer ítem por defecto usando su scrollHeight real
   const firstItem = list.querySelector('.faq-item');
-  if (firstItem) firstItem.classList.add('is-open');
+  if (firstItem) {
+    firstItem.classList.add('is-open');
+    const firstPanel = firstItem.querySelector('.faq-panel');
+    if (firstPanel) firstPanel.style.maxHeight = `${firstPanel.scrollHeight}px`;
+  }
+
+  window.addEventListener('resize', () => {
+    const openPanel = list.querySelector('.faq-item.is-open .faq-panel');
+    if (openPanel) openPanel.style.maxHeight = `${openPanel.scrollHeight}px`;
+  });
 
   list.addEventListener('click', (e) => {
     const trigger = e.target.closest('.faq-trigger');

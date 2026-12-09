@@ -63,6 +63,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#mayorista">Comercios</a>
         <a href="#packs">Packs y Pedido</a>
         <a href="#ingredientes">Ingredientes</a>
         <a href="#ritual">El Ritual</a>
@@ -98,10 +99,11 @@
         <button type="button" class="drawer-close" id="drawerClose" aria-label="Cerrar menú">&times;</button>
       </div>
       <nav class="mobile-nav">
+        <a href="#mayorista" class="mobile-nav-link">Comercios y Reventa (+10 kg)</a>
         <a href="#packs" class="mobile-nav-link">Packs y Armador de Pedido</a>
         <a href="#ingredientes" class="mobile-nav-link">Ingredientes Reales</a>
         <a href="#ritual" class="mobile-nav-link">Ritual para despertar la chipá</a>
-        <a href="#envios" class="mobile-nav-link">Envíos y Zonas en CABA</a>
+        <a href="#envios" class="mobile-nav-link">Envíos en CABA</a>
         <a href="#faq" class="mobile-nav-link">Preguntas Frecuentes</a>
       </nav>
       <div class="mobile-drawer-foot">
@@ -111,7 +113,7 @@
     </div>
   </div>
 
-  <!-- 3. HERO CON LLUVIA ANIMADA DE CHIPÁS -->
+  <!-- 2. HERO CON LLUVIA ANIMADA DE CHIPÁS -->
   <main>
     <section class="hero" id="inicio">
       <!-- Canvas interactivo de chipás cayendo -->
@@ -122,9 +124,11 @@
       <div class="container hero-grid">
         <!-- Columna Editorial -->
         <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>Hechas a mano en CABA · Listas para tu horno</span>
+          <div class="hero-chipea-wrap">
+            <button type="button" class="chipea-burst-btn" id="burstChipasBtn" aria-label="¡Tirar más lluvia de chipás!" title="¡Tocá para tirar más chipás!">
+              <img src="images/chipa-sprite-2.png" alt="" class="chipea-burst-img" width="70" height="67" aria-hidden="true">
+              <span class="chipea-burst-label">Chipeá!</span>
+            </button>
           </div>
 
           <h1 class="hero-title">
@@ -141,70 +145,68 @@
               <span>Armar mi pedido</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="#ritual" class="btn btn-soft btn-lg">
-              <span>Ver el ritual de horneado</span>
-            </a>
-          </div>
-
-          <div class="hero-trust-row">
-            <div class="trust-pill">
-              <span class="trust-icon" aria-hidden="true">🧀</span>
-              <span>Quesos reales, cero saborizantes</span>
-            </div>
-            <div class="trust-pill">
-              <span class="trust-icon" aria-hidden="true">🔥</span>
-              <span>15 a 20 min de horno</span>
-            </div>
-            <div class="trust-pill">
-              <span class="trust-icon" aria-hidden="true">🛵</span>
-              <span>Envíos en todo CABA</span>
-            </div>
           </div>
         </div>
 
-        <!-- Columna Visual (Foto editorial + Sello rotativo de marca) -->
+        <!-- Columna Derecha / Tarjeta Comercios y Reventa (+10 kg) -->
         <div class="hero-visual">
-          <div class="hero-photo-frame">
-            <img
-              src="images/hero-chipa-real.jpg"
-              alt="Chipá artesanal recién horneada de Chipá Magna dorada y bien quesera"
-              class="hero-photo"
-              width="755"
-              height="1024"
-            >
-            <!-- Sello oficial flotante -->
-            <div class="hero-floating-seal" title="Chipá Magna Artesanal">
-              <img src="images/logo-chipa-magna.png" alt="Logo Chipá Magna Artesanal" width="136" height="136">
+          <article class="wholesale-card" id="mayorista">
+            <div class="wholesale-media">
+              <img
+                src="images/packs-bandeja.jpg"
+                alt="Bandeja de chipás artesanales doradas listas para servir en cafeterías y bares"
+                width="600"
+                height="450"
+              >
+              <span class="wholesale-media-tag">Precio especial desde 10 kg</span>
             </div>
 
-            <!-- Tarjeta cálida flotante -->
-            <div class="hero-floating-note">
-              <span class="note-tag">Recién salidas del horno</span>
-              <p class="note-script">“Advertencia: generan felicidad inmediata.”</p>
+            <div class="wholesale-copy">
+              <span class="section-kicker">Comercios · Gastronomía · Reventa</span>
+              <h2 class="wholesale-title">¿Tenés cafetería, bar o querés revender Chipá Magna?</h2>
+              <p class="wholesale-lead">
+                Abastecemos cafeterías de especialidad, bares y revendedores en CABA con la misma receta artesanal: listas para hornear a demanda en 15–20 min y sin merma.
+              </p>
+
+              <div class="wholesale-highlight">
+                <div class="wholesale-price-callout">
+                  <span class="callout-badge">A partir de 10 kg</span>
+                  <strong>Especial mayorista</strong>
+                </div>
+                <ul class="wholesale-perks">
+                  <li>Calidad pareja en cada tanda</li>
+                  <li>Entregas en CABA con cadena de frío</li>
+                  <li>Directo de elaboración, sin intermediarios</li>
+                </ul>
+              </div>
+
+              <div class="wholesale-actions">
+                <button type="button" class="btn btn-primary btn-block" id="wholesaleBtn">
+                  <span>Pedido prearmado</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+                <span class="wholesale-helper">Te carga los 10 kg directo al carrito para coordinar por WhatsApp</span>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
 
-      <!-- Controles lúdicos de la lluvia de chipás -->
+      <!-- Barra inferior del Hero -->
       <div class="container hero-canvas-bar">
         <div class="canvas-controls">
-          <button type="button" class="canvas-chip-btn" id="burstChipasBtn" title="¡Tirar más chipás!">
-            <span aria-hidden="true">✨</span>
-            <span>Más lluvia de chipás</span>
-          </button>
           <button type="button" class="canvas-chip-btn is-subtle" id="toggleRainBtn" aria-pressed="false">
             <span id="toggleRainLabel">Pausar fondo</span>
           </button>
         </div>
-        <a href="#info-rapida" class="scroll-hint" aria-label="Deslizar hacia abajo">
+        <a href="#info-rapida" class="scroll-hint" aria-label="Descubrí más sobre Chipá Magna">
           <span>Descubrí más</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
         </a>
       </div>
     </section>
 
-    <!-- 4. ACCESO RÁPIDO A LA INFO CLAVE -->
+    <!-- 3. ACCESO RÁPIDO A LA INFO CLAVE -->
     <section class="quick-info-section" id="info-rapida">
       <div class="container">
         <div class="quick-info-grid">
@@ -334,17 +336,6 @@
               <button type="button" class="btn-clear-order" id="clearOrderBtn" hidden>Vaciar pedido</button>
             </div>
           </aside>
-        </div>
-
-        <!-- Banner visual horizontal "Tip de la casa" debajo del armador de pedido -->
-        <div class="packs-photo-strip reveal">
-          <img src="images/packs-bandeja.jpg" alt="Bandeja de chipás doradas recién salidas del horno junto a un mate" width="600" height="450" loading="lazy">
-          <div class="strip-copy">
-            <span class="strip-script">Tip de la casa</span>
-            <h3>¿Tenés una juntada, oficina o cafetería?</h3>
-            <p>Hacemos packs por mayor y pedidos especiales para eventos en CABA. Avisanos con 48 hs de anticipación y te preparamos la tanda fresca.</p>
-            <button type="button" class="btn btn-outline btn-sm" id="wholesaleBtn">Consultar por eventos / mayorista</button>
-          </div>
         </div>
       </div>
     </section>
@@ -635,7 +626,7 @@
               <span>¿Hay que descongelarlas antes de meterlas al horno?</span>
               <span class="faq-plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-panel" style="max-height: 220px;">
+            <div class="faq-panel">
               <p>¡No! Van <strong>directo del freezer al horno bien precalentado (200–220 °C)</strong>. Así mantienen su forma, crecen parejito y quedan crocantes por fuera y bien tiernas por dentro.</p>
             </div>
           </div>
@@ -715,6 +706,7 @@
       </div>
 
       <div class="footer-links">
+        <a href="#mayorista">Comercios</a>
         <a href="#packs">Packs</a>
         <a href="#ingredientes">Ingredientes</a>
         <a href="#ritual">El Ritual</a>
