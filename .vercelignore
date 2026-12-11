@@ -1,0 +1,9 @@
+# Archivos locales y de desarrollo que no deben subirse a producción en Vercel
+.data
+.env
+.env.local
+scripts
+tests
+supabase
+README.md
+.gitignore

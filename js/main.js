@@ -8,8 +8,8 @@
 const CHIPAMAGNA_CONFIG = {
   brandName: 'Chipá Magna Artesanal',
   instagramUrl: 'https://www.instagram.com/chipamagna/',
-  // Formato internacional sin "+" ni espacios (ej: 54911XXXXXXXX)
-  whatsappPhone: '5491100000000',
+  // WhatsApp público oficial de Chipá Magna (@chipamagna)
+  whatsappPhone: '5491161376023',
   packs: [
     {
       id: 'clasica-500',
@@ -59,18 +59,8 @@ const CHIPAMAGNA_CONFIG = {
       yieldLabel: '~64 a 70 chipás',
       price: 29800,
       badge: 'Mejor precio x kg',
-      description: 'Cuatro bolsas de 500 g (podés combinar sabores). Ideal para oficinas, cumpleaños o compartir entre amigos.'
-    },
-    {
-      id: 'mayorista-10kg',
-      name: 'Pack Mayorista Comercios',
-      weight: '10 kg',
-      yieldUnits: 340,
-      yieldLabel: '~320 a 360 chipás',
-      price: 128000,
-      badge: 'Precio especial · +10 kg',
-      isWholesale: true,
-      description: 'Tarifa diferencial para cafeterías, bares y revendedores en CABA. Bolsas fraccionadas listas para hornear a demanda.'
+      featuredFull: true,
+      description: 'Cuatro bolsas de 500 g (podés combinar sabores). Ideal para reuniones en casa, cumpleaños o compartir entre amigos.'
     }
   ]
 };
@@ -83,6 +73,8 @@ const orderState = {
   deliveryMode: 'envio',
   barrio: '',
   format: 'Congeladas para hornear',
+  customerName: '',
+  customerPhone: '',
   note: ''
 };
 
@@ -90,9 +82,24 @@ function formatARS(amount) {
   return '$' + Number(amount || 0).toLocaleString('es-AR');
 }
 
-function openWhatsApp(message) {
-  const url = `https://wa.me/${CHIPAMAGNA_CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`;
-  window.open(url, '_blank', 'noopener,noreferrer');
+/**
+ * Sincroniza precios y catálogo desde la fuente única de verdad (/api/catalog).
+ * Si la web se abre como archivo estático sin backend, mantiene los defaults locales.
+ */
+async function syncCatalogFromServer() {
+  try {
+    const res = await fetch('/api/catalog', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data.packs) && data.packs.length > 0) {
+      CHIPAMAGNA_CONFIG.packs = data.packs;
+      if (data.whatsappPhone) CHIPAMAGNA_CONFIG.whatsappPhone = data.whatsappPhone;
+      renderPacks();
+      updateOrderSummaryUI();
+    }
+  } catch {
+    // Fallback silencioso si se abre en modo estático sin servidor Node/Vercel
+  }
 }
 
 /* ==========================================================================
@@ -100,14 +107,14 @@ function openWhatsApp(message) {
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderAndDrawer();
-  initHeroFirstScrollSnap();
   renderPacks();
   initOrderBuilder();
-  initIngredientsDropdown();
+  initChipaDropdowns();
   initOvenTimer();
   initRitualModal();
   initFaqAccordion();
   initScrollReveal();
+  syncCatalogFromServer();
 
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -163,134 +170,6 @@ function initHeaderAndDrawer() {
 }
 
 /* ==========================================================================
-   1.5 Primer Scroll suave del Hero hacia la tarjeta Mayorista (+10 kg)
-   Solo actúa cuando la tarjeta queda debajo del primer pliegue (móvil/tablet)
-   y se desliza con easing suave sin saltos bruscos.
-   ========================================================================== */
-function initHeroFirstScrollSnap() {
-  const targetCard = document.getElementById('mayorista');
-  const header = document.getElementById('siteHeader');
-  if (!targetCard) return;
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
-
-  let firstScrollConsumed = window.scrollY > 40;
-  let animFrameId = null;
-  let isAnimating = false;
-  let touchStartY = null;
-
-  function isOverlayOpen() {
-    const drawer = document.getElementById('mobileDrawer');
-    const modal = document.getElementById('ritualModal');
-    return Boolean(
-      (drawer && drawer.classList.contains('is-open')) ||
-      (modal && modal.classList.contains('is-open'))
-    );
-  }
-
-  function cancelSmoothGlide() {
-    if (animFrameId) {
-      cancelAnimationFrame(animFrameId);
-      animFrameId = null;
-    }
-    isAnimating = false;
-  }
-
-  function smoothGlideToCard() {
-    const headerHeight = header ? header.getBoundingClientRect().height : 72;
-    const targetTop = Math.max(0, targetCard.getBoundingClientRect().top + window.scrollY - headerHeight - 14);
-    const startY = window.scrollY;
-    const distance = targetTop - startY;
-
-    // Si la tarjeta ya está visible a la par (ej. en escritorio), no interceptar el scroll
-    if (distance < 120) {
-      firstScrollConsumed = true;
-      return false;
-    }
-
-    firstScrollConsumed = true;
-    isAnimating = true;
-
-    const duration = 640;
-    const startTime = performance.now();
-
-    function step(now) {
-      if (!isAnimating) return;
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / duration);
-      // Curva suave cubic ease-out (arranca suave y frena justo en la tarjeta)
-      const eased = 1 - Math.pow(1 - t, 3);
-      window.scrollTo({ top: startY + distance * eased, behavior: 'instant' });
-
-      if (t < 1) {
-        animFrameId = requestAnimationFrame(step);
-      } else {
-        animFrameId = null;
-        isAnimating = false;
-      }
-    }
-
-    animFrameId = requestAnimationFrame(step);
-    return true;
-  }
-
-  // Si el usuario ya bajó por otro medio (ej. click en botón/menú), no intervenir
-  window.addEventListener('scroll', () => {
-    if (!isAnimating && window.scrollY > 80) {
-      firstScrollConsumed = true;
-    }
-  }, { passive: true });
-
-  // Rueda / trackpad
-  window.addEventListener('wheel', (e) => {
-    if (isAnimating) {
-      if (e.deltaY < -8) {
-        cancelSmoothGlide();
-      } else {
-        e.preventDefault();
-      }
-      return;
-    }
-    if (firstScrollConsumed || isOverlayOpen()) return;
-    if (window.scrollY <= 40 && e.deltaY > 10) {
-      const started = smoothGlideToCard();
-      if (started) e.preventDefault();
-    }
-  }, { passive: false });
-
-  // Touch en celular/tablet
-  window.addEventListener('touchstart', (e) => {
-    if (isAnimating) {
-      cancelSmoothGlide();
-      return;
-    }
-    if (firstScrollConsumed || isOverlayOpen() || window.scrollY > 40) {
-      touchStartY = null;
-      return;
-    }
-    if (e.touches && e.touches.length === 1) {
-      touchStartY = e.touches[0].clientY;
-    }
-  }, { passive: true });
-
-  window.addEventListener('touchmove', (e) => {
-    if (touchStartY === null || firstScrollConsumed || isOverlayOpen()) return;
-    const currentY = e.touches && e.touches[0] ? e.touches[0].clientY : touchStartY;
-    const deltaY = touchStartY - currentY;
-    if (deltaY > 28 && window.scrollY <= 40) {
-      touchStartY = null;
-      const started = smoothGlideToCard();
-      if (started) e.preventDefault();
-    }
-  }, { passive: false });
-
-  window.addEventListener('touchend', () => {
-    touchStartY = null;
-  }, { passive: true });
-}
-
-/* ==========================================================================
    2. Render de Packs & Armador de Pedido
    ========================================================================== */
 function setPackQuantity(packId, nextQty) {
@@ -304,6 +183,8 @@ function setPackQuantity(packId, nextQty) {
   updateOrderSummaryUI();
 }
 
+let packsGridListenerAttached = false;
+
 function renderPacks() {
   const grid = document.getElementById('packsGrid');
   if (!grid) return;
@@ -311,7 +192,7 @@ function renderPacks() {
   grid.innerHTML = CHIPAMAGNA_CONFIG.packs.map((pack) => {
     const qty = orderState.quantities[pack.id] || 0;
     return `
-      <article class="pack-card ${pack.isWholesale ? 'is-wholesale' : ''} ${qty > 0 ? 'has-qty' : ''}" data-pack-id="${pack.id}">
+      <article class="pack-card ${pack.featuredFull ? 'is-featured-full' : ''} ${qty > 0 ? 'has-qty' : ''}" data-pack-id="${pack.id}">
         ${pack.badge ? `<span class="pack-badge">${pack.badge}</span>` : ''}
         <div>
           <div class="pack-meta-row">
@@ -333,13 +214,16 @@ function renderPacks() {
     `;
   }).join('');
 
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.qty-btn');
-    if (!btn) return;
-    const id = btn.dataset.id;
-    const delta = btn.dataset.action === 'inc' ? 1 : -1;
-    setPackQuantity(id, (orderState.quantities[id] || 0) + delta);
-  });
+  if (!packsGridListenerAttached) {
+    packsGridListenerAttached = true;
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.qty-btn');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const delta = btn.dataset.action === 'inc' ? 1 : -1;
+      setPackQuantity(id, (orderState.quantities[id] || 0) + delta);
+    });
+  }
 }
 
 function updatePackCardUI(packId, qty) {
@@ -430,17 +314,42 @@ function initOrderBuilder() {
   const formatBtns = document.querySelectorAll('[data-format]');
   const barrioField = document.getElementById('barrioField');
   const barrioSelect = document.getElementById('barrioSelect');
+  const customerNameInput = document.getElementById('customerName');
+  const customerPhoneInput = document.getElementById('customerPhone');
   const orderNote = document.getElementById('orderNote');
-  const sendBtn = document.getElementById('sendWhatsappBtn');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const checkoutBtnLabel = document.getElementById('checkoutBtnLabel');
+  const feedbackEl = document.getElementById('orderFeedback');
   const clearBtn = document.getElementById('clearOrderBtn');
-  const wholesaleBtn = document.getElementById('wholesaleBtn');
   const orderItemsList = document.getElementById('orderItemsList');
-  const orderBuilder = document.getElementById('orderBuilder');
+
+  function showFeedback(message) {
+    if (!feedbackEl) return;
+    if (!message) {
+      feedbackEl.hidden = true;
+      feedbackEl.textContent = '';
+      return;
+    }
+    feedbackEl.textContent = message;
+    feedbackEl.hidden = false;
+  }
+
+  function setSubmitting(loading) {
+    if (!checkoutBtn) return;
+    checkoutBtn.disabled = loading;
+    checkoutBtn.classList.toggle('is-loading', loading);
+    if (checkoutBtnLabel) {
+      checkoutBtnLabel.textContent = loading
+        ? 'Conectando con Mercado Pago…'
+        : 'Pagar y confirmar pedido';
+    }
+  }
 
   if (orderItemsList) {
     orderItemsList.addEventListener('click', (e) => {
       const btn = e.target.closest('.mini-qty-btn');
       if (!btn) return;
+      showFeedback('');
       const id = btn.dataset.id;
       const delta = btn.dataset.action === 'inc' ? 1 : -1;
       setPackQuantity(id, (orderState.quantities[id] || 0) + delta);
@@ -449,6 +358,7 @@ function initOrderBuilder() {
 
   deliveryBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
+      showFeedback('');
       deliveryBtns.forEach((b) => {
         b.classList.remove('is-active');
         b.setAttribute('aria-checked', 'false');
@@ -476,7 +386,22 @@ function initOrderBuilder() {
 
   if (barrioSelect) {
     barrioSelect.addEventListener('change', () => {
+      showFeedback('');
       orderState.barrio = barrioSelect.value;
+    });
+  }
+
+  if (customerNameInput) {
+    customerNameInput.addEventListener('input', () => {
+      showFeedback('');
+      orderState.customerName = customerNameInput.value.trim();
+    });
+  }
+
+  if (customerPhoneInput) {
+    customerPhoneInput.addEventListener('input', () => {
+      showFeedback('');
+      orderState.customerPhone = customerPhoneInput.value.trim();
     });
   }
 
@@ -488,6 +413,7 @@ function initOrderBuilder() {
 
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
+      showFeedback('');
       Object.keys(orderState.quantities).forEach((id) => {
         delete orderState.quantities[id];
         updatePackCardUI(id, 0);
@@ -496,84 +422,112 @@ function initOrderBuilder() {
     });
   }
 
-  if (wholesaleBtn) {
-    wholesaleBtn.addEventListener('click', () => {
-      const wholesaleId = 'mayorista-10kg';
-      const currentQty = orderState.quantities[wholesaleId] || 0;
-      if (currentQty === 0) {
-        setPackQuantity(wholesaleId, 1);
-      }
-      if (orderBuilder) {
-        orderBuilder.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        orderBuilder.classList.remove('is-highlighted');
-        void orderBuilder.offsetWidth;
-        orderBuilder.classList.add('is-highlighted');
-        window.setTimeout(() => orderBuilder.classList.remove('is-highlighted'), 1400);
-      }
-    });
-  }
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', async () => {
+      showFeedback('');
 
-  if (sendBtn) {
-    sendBtn.addEventListener('click', () => {
-      const selectedPacks = CHIPAMAGNA_CONFIG.packs.filter((p) => (orderState.quantities[p.id] || 0) > 0);
-      let message = '';
+      const items = CHIPAMAGNA_CONFIG.packs
+        .filter((p) => (orderState.quantities[p.id] || 0) > 0)
+        .map((p) => ({ id: p.id, qty: orderState.quantities[p.id] }));
 
-      if (selectedPacks.length === 0) {
-        message = '¡Hola Chipá Magna! 🧀 Estaba viendo la web y quiero hacer un pedido de chipás artesanales en CABA. ¿Qué variedades y días de entrega tienen disponibles?';
-      } else {
-        let total = 0;
-        const hasWholesale = selectedPacks.some((p) => p.isWholesale);
-        const lines = selectedPacks.map((p) => {
-          const qty = orderState.quantities[p.id];
-          total += qty * p.price;
-          return `• ${qty} × ${p.name} (${p.weight}) — ${formatARS(qty * p.price)}`;
+      if (items.length === 0) {
+        showFeedback('Sumá al menos un pack antes de continuar al pago.');
+        return;
+      }
+
+      if (orderState.deliveryMode === 'envio' && !orderState.barrio) {
+        showFeedback('Elegí tu barrio de CABA para coordinar el envío.');
+        if (barrioSelect) barrioSelect.focus();
+        return;
+      }
+
+      const name = (customerNameInput ? customerNameInput.value : orderState.customerName).trim();
+      const phone = (customerPhoneInput ? customerPhoneInput.value : orderState.customerPhone).trim();
+      const phoneDigits = phone.replace(/\D/g, '');
+
+      if (name.length < 2) {
+        showFeedback('Ingresá tu nombre para identificar el pedido.');
+        if (customerNameInput) customerNameInput.focus();
+        return;
+      }
+
+      if (phoneDigits.length < 8) {
+        showFeedback('Ingresá un número de WhatsApp válido (ej: 11 5555-5555).');
+        if (customerPhoneInput) customerPhoneInput.focus();
+        return;
+      }
+
+      setSubmitting(true);
+      try {
+        const res = await fetch('/api/create-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderType: 'retail',
+            items,
+            deliveryMode: orderState.deliveryMode,
+            barrio: orderState.barrio,
+            format: orderState.format,
+            customer: { name, phone },
+            note: orderState.note
+          })
         });
 
-        const deliveryLine = orderState.deliveryMode === 'envio'
-          ? `🛵 Entrega: Envío en CABA${orderState.barrio ? ` (${orderState.barrio})` : ' (barrio a confirmar)'}`
-          : '🛍️ Entrega: Retiro a coordinar en CABA';
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.checkoutUrl) {
+          showFeedback(data.error || 'No pudimos iniciar el pago. Intentá nuevamente en unos segundos.');
+          setSubmitting(false);
+          return;
+        }
 
-        message = [
-          hasWholesale
-            ? '¡Hola Chipá Magna! 🧀 Quiero hacer un pedido MAYORISTA (precio especial desde 10 kg) desde la web:'
-            : '¡Hola Chipá Magna! 🧀 Quiero armar este pedido desde la web:',
-          '',
-          ...lines,
-          '',
-          `📦 Formato: ${orderState.format}`,
-          deliveryLine,
-          orderState.note ? `📝 Nota: ${orderState.note}` : null,
-          `💰 Total estimado: ${formatARS(total)}`,
-          '',
-          '¿Me confirmás disponibilidad y cuándo coordinamos? ¡Gracias!'
-        ].filter((line) => line !== null).join('\n');
+        // Redirección segura a Mercado Pago Checkout Pro (o pantalla de prueba en modo dev local)
+        window.location.assign(data.checkoutUrl);
+      } catch {
+        showFeedback('No pudimos conectarnos con el servidor de pagos. Verificá tu conexión o intentá en unos segundos.');
+        setSubmitting(false);
       }
-
-      openWhatsApp(message);
     });
   }
 }
 
 /* ==========================================================================
-   3. Desplegable de Ingredientes con Chipacito
+   3. Desplegables con forma de Chipá (Ingredientes y Ritual de Horneado)
    ========================================================================== */
-function initIngredientsDropdown() {
-  const dropdown = document.getElementById('ingredientsDropdown');
-  const toggle = document.getElementById('ingredientsToggle');
-  const panel = document.getElementById('ingredientsPanel');
-  if (!dropdown || !toggle || !panel) return;
+function initChipaDropdowns() {
+  const dropdowns = document.querySelectorAll('.chipa-dropdown');
+  dropdowns.forEach((dropdown) => {
+    const toggle = dropdown.querySelector('.chipa-dropdown-toggle');
+    const panel = dropdown.querySelector('.chipa-dropdown-panel');
+    if (!toggle || !panel) return;
 
-  toggle.addEventListener('click', () => {
-    const isOpen = dropdown.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    panel.setAttribute('aria-hidden', String(!isOpen));
-    panel.style.maxHeight = isOpen ? `${panel.scrollHeight}px` : null;
-  });
+    toggle.addEventListener('click', () => {
+      const willOpen = !dropdown.classList.contains('is-open');
 
-  window.addEventListener('resize', () => {
-    if (dropdown.classList.contains('is-open')) {
-      panel.style.maxHeight = `${panel.scrollHeight}px`;
-    }
+      if (willOpen) {
+        dropdown.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        panel.setAttribute('aria-hidden', 'false');
+        panel.style.maxHeight = `${panel.scrollHeight}px`;
+      } else {
+        // Fijar altura actual antes de colapsar si estaba en 'none'
+        panel.style.maxHeight = `${panel.scrollHeight}px`;
+        void panel.offsetHeight;
+        dropdown.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('aria-hidden', 'true');
+        panel.style.maxHeight = '0px';
+      }
+    });
+
+    panel.addEventListener('transitionend', (e) => {
+      if (e.propertyName !== 'max-height') return;
+      if (dropdown.classList.contains('is-open')) {
+        // Permite crecer dinámicamente (ej. cambios de texto del timer o resize) sin recortes
+        panel.style.maxHeight = 'none';
+      } else {
+        panel.style.maxHeight = null;
+      }
+    });
   });
 }
 
@@ -672,8 +626,8 @@ function initOvenTimer() {
   });
 
   resetBtn.addEventListener('click', () => {
-    stopTimer();
     remainingSeconds = totalSeconds;
+    stopTimer();
     statusEl.textContent = 'Horno precalentado a 200–220 °C y placa lista. ¡Dale play cuando entren!';
     renderTimer();
   });
@@ -682,9 +636,9 @@ function initOvenTimer() {
     btn.addEventListener('click', () => {
       presetBtns.forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
-      stopTimer();
       totalSeconds = Number(btn.dataset.minutes) * 60;
       remainingSeconds = totalSeconds;
+      stopTimer();
       statusEl.textContent = `Timer listo para ${btn.dataset.minutes} minutos. ¡Cuando entren al horno dale play!`;
       renderTimer();
     });

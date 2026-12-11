@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estado de tu pedido · Chipá Magna Artesanal</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#C8431B">
+  <link rel="icon" type="image/png" href="images/logo-chipa-magna.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="gracias-body">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Volver a Chipá Magna Artesanal">
+        <img src="images/logo-chipa-magna.png" alt="Sello Chipá Magna Artesanal" class="brand-seal" width="48" height="48">
+        <div class="brand-text">
+          <span class="brand-name">CHIPÁ MAGNA</span>
+          <span class="brand-sub">Artesanal · CABA</span>
+        </div>
+      </a>
+      <a href="index.html#packs" class="btn btn-outline btn-sm">Volver a la tienda</a>
+    </div>
+  </header>
+
+  <main class="gracias-main">
+    <div class="container">
+      <section class="status-card" id="statusCard" aria-live="polite">
+        <div class="status-icon-wrap is-loading" id="statusIconWrap" aria-hidden="true">
+          <span class="status-spinner"></span>
+        </div>
+
+        <span class="section-kicker" id="statusKicker">Verificando operación</span>
+        <h1 class="status-title" id="statusTitle">Estamos confirmando tu pago…</h1>
+        <p class="status-message" id="statusMessage">
+          Aguardá unos segundos mientras Mercado Pago nos confirma la acreditación de forma segura.
+        </p>
+
+        <!-- Panel solo visible en modo simulación local (?sim=1) -->
+        <div class="sim-banner" id="simBanner" hidden>
+          <span class="sim-kicker">🧪 Modo prueba local (sin credenciales de Mercado Pago)</span>
+          <p>Simulá la respuesta del webhook del servidor para probar el flujo completo de punta a punta:</p>
+          <div class="sim-actions">
+            <button type="button" class="btn btn-whatsapp btn-sm" data-sim="paid">Simular pago aprobado</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sim="pending_payment">Simular pendiente</button>
+            <button type="button" class="btn btn-outline btn-sm" data-sim="rejected">Simular rechazado</button>
+          </div>
+        </div>
+
+        <!-- Resumen de la orden verificado por backend -->
+        <div class="receipt-box" id="receiptBox" hidden>
+          <div class="receipt-head">
+            <div>
+              <span class="receipt-label">Código de pedido</span>
+              <strong class="receipt-code" id="receiptOrderId">—</strong>
+            </div>
+            <span class="receipt-pill" id="receiptStatusPill">Pendiente</span>
+          </div>
+
+          <ul class="receipt-items" id="receiptItems"></ul>
+
+          <div class="receipt-meta" id="receiptMeta"></div>
+
+          <div class="receipt-total-row">
+            <span>Total productos</span>
+            <strong id="receiptTotal">$0</strong>
+          </div>
+          <p class="receipt-shipping-note">
+            El envío en CABA se coordina y abona aparte al recibir (o sin cargo al retirar).
+          </p>
+        </div>
+
+        <!-- Acciones según estado -->
+        <div class="status-actions" id="statusActions">
+          <a href="#" class="btn btn-whatsapp btn-lg btn-block" id="verifiedWhatsappBtn" target="_blank" rel="noopener noreferrer" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.506 2 2.01 6.494 2.01 12.018c0 1.766.462 3.49 1.339 5.011L2 22l5.109-1.34a9.974 9.974 0 0 0 4.922 1.298h.004c5.524 0 10.02-4.494 10.02-10.018A9.956 9.956 0 0 0 19.12 4.93 9.947 9.947 0 0 0 12.031 2zm5.817 14.236c-.246.693-1.434 1.326-1.976 1.408-.506.076-1.147.108-1.852-.116-.426-.135-.973-.317-1.675-.62-2.948-1.272-4.873-4.242-5.02-4.438-.147-.196-1.198-1.595-1.198-3.043 0-1.448.759-2.16 1.028-2.454.27-.294.588-.368.784-.368.196 0 .392.002.564.01.181.009.424-.069.664.507.245.588.833 2.036.907 2.183.073.147.122.318.024.514-.098.196-.147.319-.294.49-.147.171-.309.383-.441.514-.147.147-.3.307-.129.601.171.294.762 1.258 1.637 2.038 1.124 1.003 2.072 1.314 2.366 1.461.294.147.466.122.637-.074.172-.196.735-.858.932-1.152.196-.294.392-.245.662-.147.27.098 1.716.809 2.01.956.294.147.49.221.564.343.073.123.073.711-.173 1.404z"/></svg>
+            <span>Coordinar entrega por WhatsApp</span>
+          </a>
+
+          <button type="button" class="btn btn-primary btn-block" id="recheckBtn" hidden>
+            Volver a verificar pago
+          </button>
+
+          <a href="index.html#packs" class="btn btn-outline btn-block" id="backToShopBtn" hidden>
+            Volver a intentar el pedido
+          </a>
+        </div>
+
+        <p class="status-backup-note" id="backupNote" hidden>
+          También recibimos automáticamente tu comprobante en nuestro sistema para asegurarnos de que nunca se pierda tu pedido.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/gracias.js"></script>
+</body>
+</html>

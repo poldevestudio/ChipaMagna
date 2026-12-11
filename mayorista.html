@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programa Mayorista (+10 kg) · Chipá Magna Artesanal CABA</title>
+
+  <meta name="description" content="Lista especial mayorista de Chipá Magna Artesanal para cafeterías de especialidad, bares, panaderías y revendedores en CABA a partir de 10 kg.">
+  <meta name="author" content="Ruco · Estudio Digital">
+  <meta name="theme-color" content="#C8431B">
+  <link rel="icon" type="image/png" href="images/logo-chipa-magna.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="b2b-body">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Header Compartido -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Volver a Chipá Magna Artesanal">
+        <img src="images/logo-chipa-magna.png" alt="Sello Chipá Magna Artesanal" class="brand-seal" width="48" height="48">
+        <div class="brand-text">
+          <span class="brand-name">CHIPÁ MAGNA</span>
+          <span class="brand-sub">Mayorista · CABA</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">← Volver a tienda minorista</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="b2b-main">
+    <!-- 1. Encabezado Editorial Mayorista -->
+    <section class="b2b-hero">
+      <div class="container b2b-hero-grid">
+        <div class="b2b-hero-copy">
+          <span class="section-kicker">Programa Mayorista · Cafeterías, Bares y Reventa en CABA</span>
+          <h1 class="b2b-title">
+            Sumá chipá artesanal de verdad a tu barra o mostrador.
+            <span class="title-script">Mismo sabor casero, pensado para el ritmo de tu comercio.</span>
+          </h1>
+          <p class="b2b-lead">
+            Abastecemos cafeterías de especialidad, bares, almacenes gourmet y revendedores en Capital Federal con nuestra receta de <strong>fécula de mandioca y quesos reales</strong> — sin premezclas, listas para hornear a demanda en 15–20 minutos y con cero merma.
+          </p>
+          <p class="b2b-lead">
+            A partir de <strong>10 kg</strong> accedés a nuestra lista con <strong>precio especial mayorista</strong>. Completá los datos de tu comercio acá abajo para desbloquear los valores y habilitar el carrito mayorista al instante.
+          </p>
+        </div>
+
+        <div class="b2b-hero-media">
+          <img
+            src="images/packs-bandeja.jpg"
+            alt="Bandeja de chipás artesanales doradas listas para servir en cafeterías y bares"
+            width="600"
+            height="450"
+          >
+          <div class="b2b-media-pills">
+            <span>✓ Mínimo 10 kg</span>
+            <span>✓ Cadena de frío en CABA</span>
+            <span>✓ Directo sin intermediarios</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Paso 1: Registro Comercial Obligatorio (Gate) -->
+    <section class="section b2b-gate-section" id="registro">
+      <div class="container">
+        <div class="b2b-gate-card" id="wholesaleGateCard">
+          <div class="b2b-gate-head">
+            <span class="b2b-step-pill">Paso 1 de 2 · Acceso exclusivo comercios</span>
+            <h2>Completá los datos de tu comercio para ver precios y pedir</h2>
+            <p>Usamos esta información para armar tu ficha comercial, coordinar entregas en CABA y emitir tu pedido mayorista.</p>
+          </div>
+
+          <form class="b2b-form" id="wholesaleGateForm" novalidate>
+            <div class="b2b-form-grid">
+              <div class="form-field">
+                <label for="wFirstName" class="field-label">Nombre *</label>
+                <input type="text" id="wFirstName" name="firstName" class="field-input" placeholder="Ej: Martín" autocomplete="given-name" maxlength="60" required>
+              </div>
+
+              <div class="form-field">
+                <label for="wLastName" class="field-label">Apellido *</label>
+                <input type="text" id="wLastName" name="lastName" class="field-input" placeholder="Ej: González" autocomplete="family-name" maxlength="60" required>
+              </div>
+
+              <div class="form-field">
+                <label for="wBusinessName" class="field-label">Nombre del comercio / emprendimiento *</label>
+                <input type="text" id="wBusinessName" name="businessName" class="field-input" placeholder="Ej: Café Sur" autocomplete="organization" maxlength="100" required>
+              </div>
+
+              <div class="form-field">
+                <label for="wBusinessType" class="field-label">Rubro *</label>
+                <select id="wBusinessType" name="businessType" class="field-input" required>
+                  <option value="">Elegí un rubro...</option>
+                  <option value="Cafetería de especialidad">Cafetería de especialidad</option>
+                  <option value="Bar / Restó">Bar / Restó</option>
+                  <option value="Panadería / Almacén gourmet">Panadería / Almacén gourmet</option>
+                  <option value="Revendedor / Distribuidor">Revendedor / Distribuidor</option>
+                  <option value="Oficina / Catering / Eventos">Oficina / Catering / Eventos</option>
+                  <option value="Otro comercio">Otro comercio</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="wPhone" class="field-label">WhatsApp de contacto *</label>
+                <input type="tel" id="wPhone" name="phone" class="field-input" placeholder="Ej: 11 5555-4444" autocomplete="tel" maxlength="25" required>
+              </div>
+
+              <div class="form-field">
+                <label for="wEmail" class="field-label">Correo electrónico *</label>
+                <input type="email" id="wEmail" name="email" class="field-input" placeholder="Ej: compras@cafesur.com.ar" autocomplete="email" maxlength="120" required>
+              </div>
+
+              <div class="form-field">
+                <label for="wBarrio" class="field-label">Barrio del comercio (CABA) *</label>
+                <select id="wBarrio" name="barrio" class="field-input" required>
+                  <option value="">Elegí tu barrio...</option>
+                  <option value="Palermo">Palermo</option>
+                  <option value="Belgrano">Belgrano</option>
+                  <option value="Colegiales">Colegiales</option>
+                  <option value="Villa Crespo">Villa Crespo</option>
+                  <option value="Chacarita">Chacarita</option>
+                  <option value="Caballito">Caballito</option>
+                  <option value="Almagro">Almagro</option>
+                  <option value="Recoleta">Recoleta</option>
+                  <option value="Núñez">Núñez</option>
+                  <option value="Villa Urquiza">Villa Urquiza</option>
+                  <option value="Villa Devoto">Villa Devoto</option>
+                  <option value="Flores">Flores</option>
+                  <option value="San Telmo / Centro">San Telmo / Centro</option>
+                  <option value="Puerto Madero">Puerto Madero</option>
+                  <option value="Otro barrio de CABA">Otro barrio de CABA</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="wCuit" class="field-label">CUIT / CUIL <span class="label-opt">(opcional)</span></label>
+                <input type="text" id="wCuit" name="cuit" class="field-input" placeholder="Ej: 30-71234567-8" maxlength="20">
+              </div>
+
+              <div class="form-field b2b-field-full">
+                <label for="wSocial" class="field-label">Instagram o dirección del local <span class="label-opt">(opcional)</span></label>
+                <input type="text" id="wSocial" name="socialOrAddress" class="field-input" placeholder="Ej: @cafesur.ba · Gorriti 4500" maxlength="140">
+              </div>
+            </div>
+
+            <div class="order-feedback" id="gateFeedback" role="alert" hidden></div>
+
+            <div class="b2b-gate-actions">
+              <button type="submit" class="btn btn-primary btn-lg" id="unlockWholesaleBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                <span id="unlockWholesaleLabel">Ver precios mayoristas y habilitar carrito</span>
+              </button>
+              <span class="b2b-privacy-note">Tus datos quedan guardados de forma privada solo para atención comercial de Chipá Magna.</span>
+            </div>
+          </form>
+
+          <!-- Aviso visual de catálogo bloqueado -->
+          <div class="b2b-locked-notice" id="wholesaleLockedNotice">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>La lista de precios especiales (+10 kg) y el carrito mayorista permanecen ocultos hasta completar el registro.</span>
+          </div>
+        </div>
+
+        <!-- Barra resumen una vez registrado el comercio -->
+        <div class="b2b-verified-bar" id="verifiedBusinessBar" hidden>
+          <div class="b2b-verified-info">
+            <span class="b2b-verified-badge">Comercio habilitado ✓</span>
+            <strong id="verifiedBusinessTitle">—</strong>
+            <span id="verifiedBusinessMeta">—</span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="editBusinessBtn">Editar datos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Paso 2: Catálogo Mayorista + Carrito Exclusivo (OCULTO hasta registrarse) -->
+    <section class="section packs-section b2b-store-section" id="wholesaleStore" hidden>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Paso 2 de 2 · Lista exclusiva mayorista</span>
+          <h2 class="section-title">Elegí tus cajas mayoristas (+10 kg)</h2>
+          <p class="section-desc">
+            Ya te dejamos prearmada la caja de <strong>10 kg</strong> para que puedas confirmar rápido o ajustar cantidades según el movimiento de tu local.
+          </p>
+        </div>
+
+        <div class="packs-layout">
+          <div class="packs-column">
+            <div class="packs-grid b2b-packs-grid" id="wholesalePacksGrid" aria-live="polite">
+              <!-- Presentaciones inyectadas EXCLUSIVAMENTE por respuesta del backend -->
+            </div>
+          </div>
+
+          <aside class="order-builder" id="wholesaleOrderBuilder" aria-label="Resumen de tu pedido mayorista">
+            <div class="order-builder-head">
+              <div class="order-head-title">
+                <span class="order-badge-dot" aria-hidden="true"></span>
+                <h3>Pedido mayorista</h3>
+              </div>
+              <span class="order-yield-tag" id="wOrderYieldTag">0 kg</span>
+            </div>
+
+            <div class="order-items-box">
+              <div class="order-empty" id="wOrderEmptyState" hidden>
+                <img src="images/chipa-sprite-1.png" alt="" class="empty-chipa-icon" width="54" height="48" aria-hidden="true">
+                <p>Tu carrito mayorista está vacío.</p>
+                <span>Sumá al menos <strong>10 kg</strong> para continuar.</span>
+              </div>
+              <ul class="order-items-list" id="wOrderItemsList"></ul>
+            </div>
+
+            <div class="order-form">
+              <div class="form-field">
+                <label class="field-label">Modalidad de entrega</label>
+                <div class="segmented-control" role="radiogroup" aria-label="Modalidad de entrega mayorista">
+                  <button type="button" class="seg-btn is-active" data-w-delivery="envio" aria-checked="true" role="radio">🛵 Envío en CABA</button>
+                  <button type="button" class="seg-btn" data-w-delivery="retiro" aria-checked="false" role="radio">🛍️ Retiro</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label">Formato</label>
+                <div class="segmented-control" role="radiogroup" aria-label="Formato mayorista">
+                  <button type="button" class="seg-btn is-active" data-w-format="Congeladas para hornear" aria-checked="true" role="radio">❄️ Congeladas</button>
+                  <button type="button" class="seg-btn" data-w-format="Recién horneadas (a coordinar)" aria-checked="false" role="radio">🔥 Horneadas</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="wOrderNote" class="field-label">Días / horarios de recepción o nota <span class="label-opt">(opcional)</span></label>
+                <input type="text" id="wOrderNote" class="field-input" placeholder="Ej: recibimos martes y jueves de 9 a 13 hs..." maxlength="220">
+              </div>
+            </div>
+
+            <div class="order-summary-foot">
+              <div class="order-total-row">
+                <span>Total productos mayorista</span>
+                <strong id="wOrderTotalPrice">$0</strong>
+              </div>
+              <p class="order-disclaimer">
+                Pagás solo los productos por <strong>Mercado Pago</strong>. El envío en CABA se coordina y abona aparte al recibir. Una vez acreditado el pago, coordinamos entrega en 24–48 hs por WhatsApp.
+              </p>
+              <div class="order-feedback" id="wOrderFeedback" role="alert" hidden></div>
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="wCheckoutBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span id="wCheckoutBtnLabel">Pagar pedido mayorista</span>
+              </button>
+              <button type="button" class="btn-clear-order" id="wClearOrderBtn">Vaciar carrito</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/logo-chipa-magna.png" alt="Chipá Magna Artesanal" width="52" height="52" loading="lazy">
+        <div>
+          <strong>CHIPÁ MAGNA · MAYORISTA</strong>
+          <p>Abastecimiento artesanal para cafeterías, bares y revendedores en CABA.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Tienda minorista</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="index.html#ritual">El Ritual</a>
+        <a href="https://www.instagram.com/chipamagna/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <div class="footer-copy">
+        <p>© <span id="currentYear">2026</span> Chipá Magna Artesanal. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mayorista.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Entorno y secretos
+.env
+.env.local
+.env.*.local
+
+# Datos de desarrollo local
+.data/
+
+# Dependencias y build
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
