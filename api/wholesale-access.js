@@ -1,6 +1,6 @@
 /**
  * POST /api/wholesale-access
- * Registra los datos del comercio/revendedor en la base (wholesale_leads)
+ * Registra los datos del comercio o local en la base (wholesale_leads)
  * y, solo tras validar los datos obligatorios, desbloquea y entrega:
  *  - leadId + wholesaleToken (HMAC) para autorizar pedidos mayoristas
  *  - Lista oficial de precios y presentaciones mayoristas (+10 kg)
