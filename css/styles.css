@@ -52,6 +52,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 20px);
@@ -2207,10 +2211,6 @@ select {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 10px rgba(90, 28, 10, 0.28);
-}
-
-.floating-chipa-badge[hidden] {
-  display: none;
 }
 
 .modal-backdrop {

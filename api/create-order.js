@@ -16,8 +16,9 @@ import { createOrder, updateOrder } from '../lib/store.js';
 import { createCheckoutPreference } from '../lib/mercadopago.js';
 
 function resolveBaseUrl(req) {
-  if (process.env.APP_BASE_URL) {
-    return process.env.APP_BASE_URL.replace(/\/+$/, '');
+  const raw = String(process.env.APP_BASE_URL || '').trim().replace(/\/+$/, '');
+  if (raw) {
+    return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
   }
   const proto = req.headers['x-forwarded-proto'] || 'http';
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000';

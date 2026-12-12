@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Sitio web y pasarela de pagos Mercado Pago Checkout Pro (Vercel Serverless) para Chipá Magna Artesanal en CABA.",
   "engines": {
-    "node": ">=20.0.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
